@@ -72,7 +72,7 @@ Spectrum NaivePathIntegrator::Li(const Ray& primary_ray, Sampler& sampler) const
             eta_scale *= Sqr(bsdf_sample.eta);
         }
 
-        throughput *= bsdf_sample.f * Dot(isect.shading.normal, bsdf_sample.wi) / bsdf_sample.pdf;
+        throughput *= bsdf_sample.f * AbsDot(isect.shading.normal, bsdf_sample.wi) / bsdf_sample.pdf;
         ray = Ray(isect.point, bsdf_sample.wi);
 
         // Terminate path with russian roulette
