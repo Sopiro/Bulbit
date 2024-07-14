@@ -73,7 +73,7 @@ Spectrum NaiveVolPathIntegrator::Li(const Ray& primary_ray, Sampler& sampler) co
                     {
                     case 0:
                     {
-                        // Sample absorption event, incorporate emission and terminate path
+                        // Sampled absorption event, incorporate emission and terminate path
                         L += throughput * ms.Le;
                         terminated = true;
 
@@ -82,14 +82,14 @@ Spectrum NaiveVolPathIntegrator::Li(const Ray& primary_ray, Sampler& sampler) co
 
                     case 1:
                     {
-                        // Sample real scattering event
+                        // Sampled real scattering event
                         if (bounce++ >= max_bounces)
                         {
                             terminated = true;
                             return false;
                         }
 
-                        // Sample phase function for real scattering event
+                        // Sample phase function to find next path direction
                         Point2 u{ rng.NextFloat(), rng.NextFloat() };
                         PhaseFunctionSample ps;
                         if (!ms.phase->Sample_p(&ps, -ray.d, u))
@@ -108,7 +108,7 @@ Spectrum NaiveVolPathIntegrator::Li(const Ray& primary_ray, Sampler& sampler) co
 
                     case 2:
                     {
-                        // Sample null scattering event, continue sampling
+                        // Sampled null scattering event, continue sampling
                         u_event = rng.NextFloat();
                         return true;
                     }
@@ -123,7 +123,7 @@ Spectrum NaiveVolPathIntegrator::Li(const Ray& primary_ray, Sampler& sampler) co
 
         if (terminated)
         {
-            return L;
+            break;
         }
         if (scattered)
         {
