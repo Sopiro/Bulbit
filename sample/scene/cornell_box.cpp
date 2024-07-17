@@ -17,35 +17,27 @@ std::unique_ptr<Camera> CornellBox(Scene& scene)
     auto mirror = scene.CreateMaterial<MirrorMaterial>(Spectrum(0.73f));
     auto mix = scene.CreateMaterial<MixtureMaterial>(red, blue, 0.5f);
 
-    HomogeneousMedium* hm = scene.CreateMedium<HomogeneousMedium>(Spectrum(0.2), Spectrum(0.5), Spectrum(0.0), -0.65f);
-    MediumInterface mi(nullptr, hm);
-    MediumInterface mi_two_sided(hm, hm);
-
     // Cornell box
     {
         // front
         auto tf = Transform{ Vec3(0.5f, 0.5f, -1.0f), identity, Vec3(1.0f) };
-        CreateRectXY(scene, tf, wakgood_mat, mi);
+        CreateRectXY(scene, tf, wakgood_mat);
 
         // left
         tf = Transform{ Vec3(0.0f, 0.5f, -0.5f), identity, Vec3(1.0f) };
-        CreateRectYZ(scene, tf, red, mi);
+        CreateRectYZ(scene, tf, red);
 
         // right
         tf = Transform{ Vec3(1.0f, 0.5f, -0.5f), Quat(pi, y_axis), Vec3(1.0f) };
-        CreateRectYZ(scene, tf, green, mi);
+        CreateRectYZ(scene, tf, green);
 
         // bottom
         tf = Transform{ Vec3(0.5f, 0.0f, -0.5f), identity, Vec3(1.0f) };
-        CreateRectXZ(scene, tf, white, mi);
+        CreateRectXZ(scene, tf, white);
 
         // top
         tf = Transform{ Vec3(0.5f, 1.0f, -0.5f), Quat(pi, x_axis), Vec3(1.0f) };
-        CreateRectXZ(scene, tf, white, mi);
-
-        // back
-        tf = Transform{ Vec3(0.5f, 0.5f, 0.0f), Quat(pi, y_axis), Vec3(1.0f) };
-        CreateRectXY(scene, tf, nullptr, mi);
+        CreateRectXZ(scene, tf, white);
     }
 
     // Left block
@@ -55,7 +47,7 @@ std::unique_ptr<Camera> CornellBox(Scene& scene)
         Float hz = 0.14f;
 
         auto tf = Transform{ 0.33f, hy, -0.66f, Quat(DegToRad(18.0f), y_axis), Vec3(hx * 2.0f, hy * 2.0f, hz * 2.0f) };
-        CreateBox(scene, tf, white, mi);
+        CreateBox(scene, tf, white);
     }
 
     // Right block
@@ -67,7 +59,7 @@ std::unique_ptr<Camera> CornellBox(Scene& scene)
         // auto mat = scene.CreateMaterial<ThinDielectricMaterial>(1.5f);
 
         auto tf = Transform{ 0.66f, hy, -0.33f, Quat(DegToRad(-18.0f), y_axis), Vec3(hx * 2.0f, hy * 2.0f, hz * 2.0f) };
-        CreateBox(scene, tf, white, mi);
+        CreateBox(scene, tf, white);
     }
 
     // Right sphere
@@ -84,7 +76,7 @@ std::unique_ptr<Camera> CornellBox(Scene& scene)
     // Lights
     {
         auto tf = Transform{ 0.5f, 0.995f, -0.5f, Quat(pi, x_axis), Vec3(0.25f) };
-        CreateRectXZ(scene, tf, light, mi_two_sided);
+        CreateRectXZ(scene, tf, light);
 
         // CreateSphere(scene, Vec3(0.5f, 0.9f, -0.5f), 0.05f, light);
         // scene.CreateLight<PointLight>(Point3(0.5f, 0.9f, -0.5f), Spectrum(0.25f));
