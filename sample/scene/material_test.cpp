@@ -9,8 +9,8 @@ std::unique_ptr<Camera> MaterialTest(Scene& scene)
 
     // Floor
     {
-        auto a = ConstantColorTexture::Create(0.725, 0.71, 0.68);
-        auto b = ConstantColorTexture::Create(0.325, 0.31, 0.25);
+        auto a = ConstantColorTexture::Create(0.75, 0.75, 0.75);
+        auto b = ConstantColorTexture::Create(0.3, 0.3, 0.3);
         auto checker = CheckerTexture::Create(a, b, Point2(20));
         auto tf = Transform{ Vec3(-0.708772, 0, -0.732108), Quat::FromEuler(0, DegToRad(46.1511), DegToRad(180)), Vec3(5.43618) };
         auto floor = scene.CreateMaterial<DiffuseMaterial>(checker);
