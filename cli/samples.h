@@ -1,15 +1,16 @@
 #pragma once
 
+// IWYU pragma: begin_exports
 #include "bulbit/bulbit.h"
 
 #include "light_builder.h"
 #include "material_builder.h"
+#include "model_loader.h"
 #include "primitive_builder.h"
 #include "texture_builder.h"
+// IWYU pragma: end_exports
 
-#include "model_loader.h"
-#include "scene_loader.h"
-#include "util.h"
+#include "bulbit/renderer_info.h"
 
 #include <map>
 

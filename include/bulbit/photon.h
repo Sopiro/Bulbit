@@ -1,14 +1,13 @@
 #pragma once
 
-#include "bounding_box.h"
 #include "bsdf.h"
-#include "common.h"
 #include "hash.h"
 #include "spectrum.h"
 
 namespace bulbit
 {
 
+class PhaseFunction;
 class Primitive;
 
 struct Photon

@@ -57,8 +57,7 @@ void Film::AddSplat(const Point2& pixel, const Spectrum& L)
             int32 index = Spectrum::num_spectral_samples * (pi.y * res.x + pi.x);
             for (int32 s = 0; s < Spectrum::num_spectral_samples; ++s)
             {
-                Float old = splats[index + s].load();
-                splats[index + s].store(old + weight * L[s]);
+                splats[index + s].fetch_add(weight * L[s], std::memory_order_relaxed);
             }
         }
     }

@@ -1,8 +1,10 @@
 #include "bulbit/bsdf.h"
 #include "bulbit/bxdfs.h"
 #include "bulbit/integrators.h"
+#include "bulbit/light_samplers.h"
 #include "bulbit/lights.h"
 #include "bulbit/material.h"
+#include "bulbit/primitive.h"
 #include "bulbit/sampler.h"
 
 namespace bulbit

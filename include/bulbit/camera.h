@@ -3,6 +3,7 @@
 #include "filters.h"
 #include "intersectable.h"
 #include "ray.h"
+#include "spectrum.h"
 
 namespace bulbit
 {

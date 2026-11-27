@@ -19,7 +19,11 @@ set(ZLIB_BUILD_EXAMPLES OFF)
 set(ZLIB_BUILD_TESTS OFF)
 set(ZLIB_ENABLE_INSTALL OFF)
 
-FetchContent_MakeAvailable(zlib)
+# Keep zlib's C commands out of clangd's header command inference.
+block()
+    set(CMAKE_EXPORT_COMPILE_COMMANDS OFF)
+    FetchContent_MakeAvailable(zlib)
+endblock()
 
 # Download nanovdb
 FetchContent_Populate(
@@ -38,7 +42,7 @@ source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/../include" PREFIX "include" FILE
 add_library(bulbit STATIC ${HEADER_FILES} ${SOURCE_FILES})
 
 target_precompile_headers(bulbit
-    PUBLIC
+    PRIVATE
     ../include/bulbit/common.h
 )
 
@@ -54,6 +58,7 @@ target_include_directories(bulbit
 )
 
 target_link_libraries(bulbit PUBLIC zlib)
+target_compile_features(bulbit PUBLIC cxx_std_20)
 
 set_target_properties(bulbit PROPERTIES
     CMAKE_COMPILE_WARNING_AS_ERROR ON

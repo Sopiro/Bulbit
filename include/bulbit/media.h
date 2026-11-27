@@ -1,10 +1,7 @@
 #pragma once
 
 #include "allocator.h"
-
-#include "medium.h"
-#include "random.h"
-#include "sampling.h"
+#include "medium.h" // IWYU pragma: export
 #include "voxel_grid.h"
 
 #define NANOVDB_USE_ZIP 1

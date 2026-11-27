@@ -1,6 +1,6 @@
 #pragma once
 
-#include "common.h"
+#include <memory_resource>
 
 using BufferResource = std::pmr::monotonic_buffer_resource;
 using PoolResource = std::pmr::unsynchronized_pool_resource;

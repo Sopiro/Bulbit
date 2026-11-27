@@ -1,7 +1,6 @@
 #pragma once
 
 #include "bxdf.h"
-#include "media.h"
 #include "microfacet.h"
 #include "scattering.h"
 #include "textures3d.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "allocator.h"
-#include "material.h"
+#include "material.h" // IWYU pragma: export
 
 namespace bulbit
 {

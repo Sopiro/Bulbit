@@ -1,6 +1,7 @@
 #include "bulbit/visibility.h"
 #include "bulbit/integrator.h"
 #include "bulbit/media.h"
+#include "bulbit/primitive.h"
 
 namespace bulbit
 {

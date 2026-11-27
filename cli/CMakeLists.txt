@@ -30,6 +30,7 @@ file(GLOB_RECURSE SOURCE_FILES ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${SOURCE_FILES})
 
 add_executable(bbcli ${HEADER_FILES} ${SOURCE_FILES})
+target_precompile_headers(bbcli PRIVATE ../include/bulbit/common.h)
 target_include_directories(bbcli SYSTEM PRIVATE ${tinyobj_SOURCE_DIR} ${tinygltf_SOURCE_DIR})
 target_link_libraries(bbcli PRIVATE bulbit pugixml)
 set_target_properties(bbcli PROPERTIES

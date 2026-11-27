@@ -1,6 +1,5 @@
 #include "bulbit/bxdfs.h"
 #include "bulbit/frame.h"
-#include "bulbit/sampling.h"
 
 namespace bulbit
 {

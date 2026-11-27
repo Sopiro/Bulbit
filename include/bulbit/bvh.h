@@ -1,7 +1,6 @@
 #pragma once
 
 #include "growable_array.h"
-#include "medium.h"
 #include "parallel.h"
 #include "primitive.h"
 
@@ -71,7 +70,7 @@ private:
     void RayCast(const Ray& r, Float t_min, Float t_max, T* callback) const;
 
     std::vector<Primitive*> primitives;
-    LinearBVHNode* nodes;
+    LinearBVHNode* nodes = nullptr;
 };
 
 inline BVH::BVHPrimitive::BVHPrimitive(size_t index, const AABB& aabb)
@@ -101,6 +100,11 @@ inline void BVH::BuildNode::InitInternal(int32 _axis, BuildNode* _child1, BuildN
 template <typename T>
 inline void BVH::RayCast(const Ray& r, Float t_min, Float t_max, T* callback) const
 {
+    if (!nodes)
+    {
+        return;
+    }
+
     const Vec3 inv_dir(1 / r.d.x, 1 / r.d.y, 1 / r.d.z);
     const int32 is_dir_neg[3] = { int32(inv_dir.x < 0), int32(inv_dir.y < 0), int32(inv_dir.z < 0) };
 

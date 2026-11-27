@@ -1,6 +1,7 @@
 #include "bulbit/bssrdfs.h"
 #include "bulbit/bxdfs.h"
 #include "bulbit/integrators.h"
+#include "bulbit/lights.h"
 #include "bulbit/material.h"
 #include "bulbit/media.h"
 #include "bulbit/random.h"

@@ -8,7 +8,6 @@
 #include "util.h"
 
 #include "light_builder.h"
-#include "material_builder.h"
 #include "texture_builder.h"
 
 namespace fs = std::filesystem;
@@ -2156,7 +2155,7 @@ bool LoadScene(RendererInfo* ri, std::filesystem::path filename)
     }
 
     fs::path old_path = fs::current_path();
-    fs::current_path(filename.parent_path());
+    fs::current_path(fs::absolute(filename).parent_path());
     bool result = ParseScene(ri, doc.child("scene"));
     fs::current_path(old_path);
 

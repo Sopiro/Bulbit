@@ -1,7 +1,8 @@
 #pragma once
 
-#include "common.h"
-#include "math.h"
+#include <cmath>
+
+#include "vectors.h"
 
 namespace bulbit
 {
