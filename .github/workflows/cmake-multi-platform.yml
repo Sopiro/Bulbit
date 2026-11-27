@@ -10,7 +10,6 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     env:
       BUILD_TYPE: Release
@@ -21,26 +20,32 @@ jobs:
 
       matrix:
         include:
-          - name: Windows MSVC
-            os: windows-latest
-            c_compiler: cl
-            cpp_compiler: cl
-            disable_precompile_headers: 'OFF'
-          - name: Linux GCC
-            os: ubuntu-24.04
+          - os: windows-latest
+            compiler: MSVC
+            generator: Visual Studio 18 2026
+
+          - os: windows-latest
+            compiler: ClangCL
+            generator: Visual Studio 18 2026
+            toolset: ClangCL
+
+          - os: windows-latest
+            compiler: MinGW GCC
+            generator: Ninja
             c_compiler: gcc
             cpp_compiler: g++
-            disable_precompile_headers: 'OFF'
-          - name: Linux Clang
-            os: ubuntu-24.04
+
+          - os: ubuntu-24.04
+            compiler: GCC
+            generator: Ninja
+            c_compiler: gcc
+            cpp_compiler: g++
+
+          - os: ubuntu-24.04
+            compiler: Clang
+            generator: Ninja
             c_compiler: clang
             cpp_compiler: clang++
-            disable_precompile_headers: 'OFF'
-          - name: Linux Clang (without PCH)
-            os: ubuntu-24.04
-            c_compiler: clang
-            cpp_compiler: clang++
-            disable_precompile_headers: 'ON'
 
     steps:
     - uses: actions/checkout@v4
@@ -62,7 +67,6 @@ jobs:
         -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
-        -DCMAKE_DISABLE_PRECOMPILE_HEADERS=${{ matrix.disable_precompile_headers }}
         -DBULBIT_BUILD_CLI=ON
         -S ${{ github.workspace }}
 
