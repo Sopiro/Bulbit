@@ -460,6 +460,9 @@ Rendering* ReSTIRDIIntegrator::Render(Allocator& alloc, const Camera* camera)
                         {
                             reservoir.y.W = 0;
                         }
+
+                        // Equal confidence weight for spatial MIS.
+                        reservoir.M = 1;
                     }
 
                     progress->work_dones.fetch_add(1, std::memory_order_relaxed);
@@ -658,6 +661,12 @@ Rendering* ReSTIRDIIntegrator::Render(Allocator& alloc, const Camera* camera)
                                 neighbor_vp.bsdf.f(neighbor_vp.wo, wi) * AbsDot(neighbor_vp.isect.shading.normal, wi);
 
                             Float p_hat_y = (Li * f_cos).Luminance();
+
+                            // if (p_hat_y > 0 && !test_visibility(neighbor_vp.isect, canonical_sample))
+                            // {
+                            //     p_hat_y = 0;
+                            // }
+
                             m_1 += MIS_Canonical(c_1, c_total, c_j, canonical_sample.p_hat, p_hat_y, jacobian_rev);
                         }
 
