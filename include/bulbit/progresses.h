@@ -72,8 +72,8 @@ public:
 
     virtual void LogProgress() const override
     {
-        static size_t current_phase = 0;
-        while (phase_dones[current_phase].load(std::memory_order_acquire))
+        size_t current_phase = 0;
+        while (current_phase + 1 < num_phases && phase_dones[current_phase].load(std::memory_order_acquire))
         {
             ++current_phase;
         }

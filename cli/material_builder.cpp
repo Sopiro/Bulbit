@@ -26,9 +26,13 @@ DiffuseMaterial* CreateDiffuseMaterial(
 
 DiffuseMaterial* CreateDiffuseMaterial(Scene& scene, const std::string& filename, const SpectrumTexture* normalmap, Float alpha)
 {
-    return scene.CreateMaterial<DiffuseMaterial>(
-        CreateSpectrumImageTexture(scene, filename), nullptr, normalmap, CreateFloatConstantTexture(scene, alpha)
-    );
+    const SpectrumTexture* reflectance = CreateSpectrumImageTexture(scene, filename);
+    if (!reflectance)
+    {
+        reflectance = CreateSpectrumConstantTexture(scene, 1, 0, 1);
+    }
+
+    return scene.CreateMaterial<DiffuseMaterial>(reflectance, nullptr, normalmap, CreateFloatConstantTexture(scene, alpha));
 }
 
 DielectricMaterial* CreateDielectricMaterial(
