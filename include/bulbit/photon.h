@@ -60,9 +60,12 @@ public:
 
         int32 num_photons = int32(points.size());
         photon_indices.resize(num_photons);
+        cell_ends.assign(num_photons, 0);
 
-        cell_ends.resize(num_photons);
-        memset(&cell_ends[0], 0, num_photons * sizeof(int32));
+        if (num_photons == 0)
+        {
+            return;
+        }
 
         // Count how many points are there in the cell
         for (int32 i = 0; i < num_photons; ++i)
@@ -96,6 +99,11 @@ public:
     template <typename T>
     void Query(const std::vector<T>& points, const Point3& position, Float radius, std::function<void(const T&)>&& callback) const
     {
+        if (cell_ends.empty())
+        {
+            return;
+        }
+
         const Float radius2 = Sqr(radius);
 
         Point3i middle = PosToCell(position);
@@ -139,6 +147,11 @@ public:
     template <typename T>
     void Query(std::vector<T>& points, const Point3& position, std::function<void(T&)>&& callback) const
     {
+        if (cell_ends.empty())
+        {
+            return;
+        }
+
         Point3i middle = PosToCell(position);
         const int32 r = 1;
 

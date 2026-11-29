@@ -367,8 +367,15 @@ bool BVH::IntersectAny(const Ray& ray, Float t_min, Float t_max) const
 
 AABB BVH::GetAABB() const
 {
-    BulbitAssert(nodes);
-    return nodes[0].aabb;
+    if (!nodes)
+    {
+        // Empty scene
+        return AABB(Point3::zero, Point3::zero);
+    }
+    else
+    {
+        return nodes[0].aabb;
+    }
 }
 
 } // namespace bulbit
