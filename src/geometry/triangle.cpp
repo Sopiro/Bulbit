@@ -66,32 +66,36 @@ bool Triangle::Intersect(Intersection* isect, const Ray& ray, Float t_min, Float
     Vec3 pvec = Cross(d, e2);
 
     Float det = Dot(e1, pvec);
-    // bool backface = det < epsilon;
+    // bool backface = det < 0;
 
-    // Ray and triangle are parallel
-    if (std::fabs(det) < epsilon)
+    // Ray and triangle are parallel.
+    // det = cos(theta) * 2 * area, so an absolute epsilon here would also reject small triangles.
+    // Triangles with coincident vertices give det == 0 as well.
+    if (det == 0)
     {
         return false;
     }
 
     Float invDet = 1 / det;
 
+    // The range checks below are written so that NaN and infinity fail them
+
     Vec3 tvec = ray.o - p0;
     Float u = Dot(tvec, pvec) * invDet;
-    if (u < 0 || u > 1)
+    if (!(u >= 0 && u <= 1))
     {
         return false;
     }
 
     Vec3 qvec = Cross(tvec, e1);
     Float v = Dot(d, qvec) * invDet;
-    if (v < 0 || u + v > 1)
+    if (!(v >= 0 && u + v <= 1))
     {
         return false;
     }
 
     Float t = Dot(e2, qvec) * invDet / l;
-    if (t < t_min || t > t_max)
+    if (!(t >= t_min && t <= t_max))
     {
         return false;
     }
@@ -123,10 +127,9 @@ bool Triangle::IntersectAny(const Ray& ray, Float t_min, Float t_max) const
     Vec3 pvec = Cross(d, e2);
 
     Float det = Dot(e1, pvec);
-    // bool backface = det < epsilon;
+    // bool backface = det < 0;
 
-    // Ray and triangle are parallel
-    if (std::fabs(det) < epsilon)
+    if (det == 0)
     {
         return false;
     }
@@ -135,20 +138,20 @@ bool Triangle::IntersectAny(const Ray& ray, Float t_min, Float t_max) const
 
     Vec3 tvec = ray.o - p0;
     Float u = Dot(tvec, pvec) * invDet;
-    if (u < 0 || u > 1)
+    if (!(u >= 0 && u <= 1))
     {
         return false;
     }
 
     Vec3 qvec = Cross(tvec, e1);
     Float v = Dot(d, qvec) * invDet;
-    if (v < 0 || u + v > 1)
+    if (!(v >= 0 && u + v <= 1))
     {
         return false;
     }
 
     Float t = Dot(e2, qvec) * invDet / l;
-    if (t < t_min || t > t_max)
+    if (!(t >= t_min && t <= t_max))
     {
         return false;
     }
