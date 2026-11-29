@@ -384,7 +384,8 @@ struct Distribution1D
 
         if (pdf)
         {
-            *pdf = func[offset] / func_integral;
+            // It falls back to the uniform distribution when the function is zero everywhere
+            *pdf = (func_integral > 0) ? func[offset] / func_integral : 1;
         }
 
         Float du = (u - cdf[offset]) / (cdf[offset + 1] - cdf[offset]);
@@ -398,7 +399,7 @@ struct Distribution1D
 
         if (pdf)
         {
-            *pdf = func[offset] / (func_integral * Count());
+            *pdf = DiscretePDF(offset);
         }
 
         if (u_remapped)
@@ -416,7 +417,7 @@ struct Distribution1D
 
     Float DiscretePDF(int32 index) const
     {
-        return func[index] / (func_integral * Count());
+        return (func_integral > 0) ? func[index] / (func_integral * Count()) : Float(1) / Count();
     }
 
     std::vector<Float> func, cdf;
@@ -469,7 +470,14 @@ public:
         int32 iu = Clamp(int32(p[0] * w), 0, w - 1);
         int32 iv = Clamp(int32(p[1] * h), 0, h - 1);
 
-        return conditional_v[iv].func[iu] / marginal.func_integral;
+        if (marginal.func_integral == 0)
+        {
+            return 1;
+        }
+        else
+        {
+            return conditional_v[iv].func[iu] / marginal.func_integral;
+        }
     }
 
 private:
