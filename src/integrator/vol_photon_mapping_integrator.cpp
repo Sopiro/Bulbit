@@ -559,7 +559,8 @@ Spectrum VolPhotonMappingIntegrator::Li(const Ray& primary_ray, const Medium* pr
                     return;
                 }
 
-                L_i += bsdf.f(wo, p.wi) * AbsDot(isect.shading.normal, p.wi) * p.beta;
+                // Photon flux is already measured per unit surface area, so no cosine term here
+                L_i += bsdf.f(wo, p.wi) * p.beta;
             });
 
             L_i *= 1 / (pi * Sqr(radius) * n_photons);
