@@ -1,6 +1,5 @@
 #include "bulbit/cameras.h"
 #include "bulbit/ray.h"
-#include "bulbit/sampling.h"
 
 namespace bulbit
 {

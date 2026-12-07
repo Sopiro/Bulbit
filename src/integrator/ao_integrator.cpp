@@ -1,6 +1,7 @@
 #include "bulbit/frame.h"
 #include "bulbit/integrators.h"
 #include "bulbit/sampler.h"
+#include "bulbit/sampling.h"
 
 namespace bulbit
 {

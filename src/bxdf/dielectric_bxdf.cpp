@@ -1,6 +1,5 @@
 #include "bulbit/bxdfs.h"
 #include "bulbit/frame.h"
-#include "bulbit/sampling.h"
 #include "bulbit/scattering.h"
 
 namespace bulbit

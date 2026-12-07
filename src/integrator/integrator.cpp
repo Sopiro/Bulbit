@@ -4,7 +4,7 @@
 #include "bulbit/async_job.h"
 #include "bulbit/camera.h"
 #include "bulbit/film.h"
-#include "bulbit/media.h"
+#include "bulbit/lights.h"
 #include "bulbit/microfacet.h"
 #include "bulbit/parallel_for.h"
 #include "bulbit/progresses.h"

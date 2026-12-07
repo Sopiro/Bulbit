@@ -8,6 +8,11 @@ namespace bulbit
 void PowerLightSampler::Init(std::span<Light*> all_lights)
 {
     LightSampler::Init(all_lights);
+    if (lights.empty())
+    {
+        BulbitAssert(false);
+        return;
+    }
 
     int32 light_count = int32(lights.size());
     std::vector<Float> powers(light_count);

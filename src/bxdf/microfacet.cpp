@@ -1,10 +1,7 @@
 #include "bulbit/microfacet.h"
-#include "bulbit/async_job.h"
 #include "bulbit/bxdfs.h"
 #include "bulbit/image3d.h"
 #include "bulbit/parallel_for.h"
-#include "bulbit/samplers.h"
-#include "bulbit/texture3d.h"
 
 namespace fs = std::filesystem;
 

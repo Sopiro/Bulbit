@@ -1,7 +1,10 @@
 #pragma once
 
 #include "allocator.h"
-#include "scene.h"
+#include "hash_map.h"
+#include "intersectable.h"
+#include "light_sampler.h"
+#include "spectrum.h"
 
 namespace bulbit
 {
@@ -11,7 +14,6 @@ class Medium;
 class Camera;
 class Film;
 class Sampler;
-class LightSampler;
 
 using AreaLightMap = HashMap<const Primitive*, const Light*>;
 

@@ -1,4 +1,5 @@
 #include "bulbit/bxdfs.h"
+#include "bulbit/media.h"
 
 namespace bulbit
 {

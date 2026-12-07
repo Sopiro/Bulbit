@@ -1,5 +1,4 @@
 #include "bulbit/filters.h"
-#include "bulbit/parallel_for.h"
 #include "bulbit/sampling.h"
 
 namespace bulbit

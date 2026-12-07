@@ -9,6 +9,11 @@ BVH::BVH(const std::vector<Primitive*>& _primitives)
     : primitives{ std::move(_primitives) }
 {
     size_t primitive_count = primitives.size();
+    if (primitive_count == 0)
+    {
+        return;
+    }
+
     std::vector<BVHPrimitive> bvh_primitives(primitive_count);
     for (size_t i = 0; i < primitive_count; ++i)
     {
@@ -50,7 +55,7 @@ BVH::BVH(const std::vector<Primitive*>& _primitives)
 
 BVH::~BVH()
 {
-    delete nodes;
+    delete[] nodes;
 }
 
 BVH::BuildNode* BVH::BuildRecursive(
@@ -362,7 +367,15 @@ bool BVH::IntersectAny(const Ray& ray, Float t_min, Float t_max) const
 
 AABB BVH::GetAABB() const
 {
-    return nodes[0].aabb;
+    if (!nodes)
+    {
+        // Empty scene
+        return AABB(Point3::zero, Point3::zero);
+    }
+    else
+    {
+        return nodes[0].aabb;
+    }
 }
 
 } // namespace bulbit

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "intersectable.h"
-#include "light.h"
+#include "light.h" // IWYU pragma: export
 #include "sampling.h"
 #include "spectrum.h"
 #include "textures.h"

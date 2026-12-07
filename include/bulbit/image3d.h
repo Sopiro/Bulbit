@@ -1,6 +1,8 @@
 #pragma once
 
-#include "image.h"
+#include "common.h"
+#include "spectrum.h"
+#include "vectors.h"
 
 namespace bulbit
 {

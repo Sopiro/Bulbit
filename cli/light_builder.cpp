@@ -110,7 +110,16 @@ UniformInfiniteLight* CreateUniformInfiniteLight(Scene& scene, Float l, Float sc
 
 ImageInfiniteLight* CreateImageInfiniteLight(Scene& scene, const std::string& filename, const Transform& tf, Float scale)
 {
-    return scene.CreateLight<ImageInfiniteLight>(CreateSpectrumIlluminantImageTexture(scene, filename, false), tf, scale);
+    SpectrumImageTexture* l_map = CreateSpectrumIlluminantImageTexture(scene, filename, false);
+    if (!l_map)
+    {
+        std::cerr << "Skipping image infinite light, failed to load: " << filename << std::endl;
+        return nullptr;
+    }
+    else
+    {
+        return scene.CreateLight<ImageInfiniteLight>(l_map, tf, scale);
+    }
 }
 
 } // namespace bulbit

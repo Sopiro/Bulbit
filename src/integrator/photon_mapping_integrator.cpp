@@ -3,8 +3,10 @@
 #include "bulbit/bxdfs.h"
 #include "bulbit/film.h"
 #include "bulbit/integrators.h"
-#include "bulbit/microfacet.h"
+#include "bulbit/light_samplers.h"
+#include "bulbit/lights.h"
 #include "bulbit/parallel_for.h"
+#include "bulbit/primitive.h"
 #include "bulbit/progresses.h"
 #include "bulbit/sampler.h"
 #include "bulbit/visibility.h"
@@ -262,7 +264,8 @@ Vec3 PhotonMappingIntegrator::Li(const Ray& primary_ray, WavelengthSample& lambd
                     return;
                 }
 
-                SpectrumSample contribution = beta * bsdf.f(wo, p.wi) * AbsDot(isect.shading.normal, p.wi) * p.beta;
+                // Photon flux is already measured per unit surface area, so no cosine term here
+                SpectrumSample contribution = beta * bsdf.f(wo, p.wi) * p.beta;
                 WavelengthSample photon_lambda = lambda;
                 if (p.wavelength_collapsed)
                 {

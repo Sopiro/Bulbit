@@ -2,7 +2,6 @@
 
 #include "allocator.h"
 #include "bounding_box.h"
-#include "spectrum.h"
 
 namespace bulbit
 {
@@ -12,6 +11,7 @@ class Primitive;
 class BSDF;
 class BSSRDF;
 class Medium;
+struct WavelengthSample;
 
 struct Intersection
 {

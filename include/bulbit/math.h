@@ -1,10 +1,12 @@
 #pragma once
 
+// IWYU pragma: begin_exports
 #include "floats.h"
 #include "matrix.h"
 #include "quaternion.h"
 #include "transform.h"
 #include "vectors.h"
+// IWYU pragma: end_exports
 
 namespace bulbit
 {

@@ -1,5 +1,6 @@
 #pragma once
 
+// IWYU pragma: begin_exports
 #include "common.h"
 
 #include "cameras.h"
@@ -18,3 +19,5 @@
 #include "parallel_for.h"
 #include "progress.h"
 #include "timer.h"
+#include "tone_mapping.h"
+// IWYU pragma: end_exports

@@ -2,7 +2,7 @@
 #include "bulbit/hash.h"
 #include "bulbit/intersectable.h"
 #include "bulbit/materials.h"
-#include "bulbit/textures.h"
+#include "bulbit/texture.h"
 
 namespace bulbit
 {

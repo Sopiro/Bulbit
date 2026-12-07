@@ -2,8 +2,9 @@
 #include <crtdbg.h>
 #endif
 
-#include "bulbit/bulbit.h"
 #include "samples.h"
+#include "scene_loader.h"
+#include "util.h"
 
 static void PrintHelp()
 {

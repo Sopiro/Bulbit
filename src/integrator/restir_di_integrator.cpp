@@ -4,8 +4,10 @@
 #include "bulbit/camera.h"
 #include "bulbit/hash.h"
 #include "bulbit/integrators.h"
+#include "bulbit/light_samplers.h"
 #include "bulbit/lights.h"
 #include "bulbit/parallel_for.h"
+#include "bulbit/primitive.h"
 #include "bulbit/progresses.h"
 #include "bulbit/sampler.h"
 #include "bulbit/visibility.h"
@@ -465,6 +467,9 @@ Rendering* ReSTIRDIIntegrator::Render(Allocator& alloc, const Camera* camera)
                         {
                             reservoir.y.W = 0;
                         }
+
+                        // Equal confidence weight for spatial MIS.
+                        reservoir.M = 1;
                     }
 
                     progress->work_dones.fetch_add(1, std::memory_order_relaxed);
@@ -583,7 +588,7 @@ Rendering* ReSTIRDIIntegrator::Render(Allocator& alloc, const Camera* camera)
                             c_total += neighbor_reservoir.M;
                         }
 
-                        Float m_1 = c_1 / c_total;
+                        Float m_1 = c_total > 0 ? c_1 / c_total : 0;
 
                         for (int32 i = 0; i < num_neighbors; ++i)
                         {
@@ -663,6 +668,12 @@ Rendering* ReSTIRDIIntegrator::Render(Allocator& alloc, const Camera* camera)
                                 neighbor_vp.bsdf.f(neighbor_vp.wo, wi) * AbsDot(neighbor_vp.isect.shading.normal, wi);
 
                             Float p_hat_y = Luminance(Li * f_cos, neighbor_vp.lambda);
+
+                            // if (p_hat_y > 0 && !test_visibility(neighbor_vp.isect, canonical_sample))
+                            // {
+                            //     p_hat_y = 0;
+                            // }
+
                             m_1 += MIS_Canonical(c_1, c_total, c_j, canonical_sample.p_hat, p_hat_y, jacobian_rev);
                         }
 

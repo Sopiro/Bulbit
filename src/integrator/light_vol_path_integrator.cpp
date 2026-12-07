@@ -3,8 +3,10 @@
 #include "bulbit/camera.h"
 #include "bulbit/film.h"
 #include "bulbit/integrators.h"
+#include "bulbit/light_samplers.h"
 #include "bulbit/lights.h"
 #include "bulbit/material.h"
+#include "bulbit/media.h"
 #include "bulbit/sampler.h"
 #include "bulbit/visibility.h"
 

@@ -3,7 +3,6 @@
 #include "color.h"
 #include "common.h"
 #include "spectrum.h"
-#include "tone_mapping.h"
 
 namespace bulbit
 {
